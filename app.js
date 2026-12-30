@@ -142,6 +142,7 @@ async function handle(files, example = false) {
       usageEvent(example ? 'demo_ready' : 'preview_ready');
     } catch (err) {
       $('.meta', card).textContent = 'Datei konnte nicht gelesen werden.';
+      card.querySelectorAll('.actions, details, .badge').forEach(el => el.remove());
       showWarn(card, String(err.message || err));
     }
   }
